@@ -5,25 +5,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080e19">
-  <title>CryptoPoint | تحلیل هوشمند بازار</title>
+
+  <title>CryptoPoint | Hadi.m67</title>
+
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
 <header class="topbar">
+
   <div class="brand">
     <span class="brand-icon">₿</span>
-    <div>
+
+    <div class="brand-info">
       <h2>CryptoPoint</h2>
       <small>تحلیل هوشمند بازار کریپتو</small>
+
+      <div id="owner-name" class="owner-name">
+        Hadi.m67
+      </div>
     </div>
   </div>
+
   <div class="header-left">
     <span class="live-dot"></span>
     <span id="connection">در حال اتصال...</span>
-    <button class="refresh-btn" onclick="loadMarket()">⟳ بروزرسانی</button>
+
+    <button class="refresh-btn" onclick="loadMarket()">
+      ⟳ بروزرسانی
+    </button>
   </div>
+
 </header>
 
 <main class="container">
@@ -33,59 +47,82 @@
       <h1>داشبورد تحلیل بازار</h1>
       <p>بازار را تحلیل کن، آگاهانه تصمیم بگیر.</p>
     </div>
+
     <div class="date" id="today"></div>
   </section>
 
+  <!-- آمار بازار -->
+
   <section class="stats-grid">
+
     <article class="stat-card">
       <span>قیمت بیت‌کوین</span>
       <h2 id="btc-price">--</h2>
       <small id="btc-change">--</small>
     </article>
+
     <article class="stat-card">
       <span>قیمت اتریوم</span>
       <h2 id="eth-price">--</h2>
       <small id="eth-change">--</small>
     </article>
+
     <article class="stat-card">
       <span>ارزش کل بازار</span>
       <h2 id="market-cap">--</h2>
       <small>دلار آمریکا</small>
     </article>
+
     <article class="stat-card">
       <span>حجم معاملات ۲۴ ساعته</span>
       <h2 id="market-volume">--</h2>
       <small>دلار آمریکا</small>
     </article>
+
   </section>
 
+  <!-- نمودار بیت کوین -->
+
   <section class="panel">
+
     <div class="panel-heading">
+
       <div>
         <h2>نمودار قیمت بیت‌کوین</h2>
         <p>بررسی تغییرات قیمت BTC</p>
       </div>
+
       <select id="chart-days" onchange="loadChart()">
         <option value="1">۲۴ ساعت</option>
         <option value="7" selected>۷ روز</option>
         <option value="30">۳۰ روز</option>
       </select>
+
     </div>
+
     <div class="chart-container">
       <canvas id="priceChart"></canvas>
     </div>
+
     <p class="chart-note">منبع داده: CoinGecko</p>
+
   </section>
 
+  <!-- جدول ارزها -->
+
   <section class="panel">
+
     <div class="panel-heading">
       <div>
         <h2>بازار ارزهای دیجیتال</h2>
         <p>قیمت و تغییرات ۲۴ ساعت اخیر</p>
       </div>
     </div>
+
     <div class="table-wrap">
+
       <table>
+
         <thead>
           <tr>
             <th>ارز</th>
@@ -94,85 +131,131 @@
             <th>حجم معاملات</th>
           </tr>
         </thead>
+
         <tbody id="coin-list">
-          <tr><td colspan="4">در حال دریافت اطلاعات...</td></tr>
+          <tr>
+            <td colspan="4">در حال دریافت اطلاعات...</td>
+          </tr>
         </tbody>
+
       </table>
+
     </div>
+
   </section>
 
+  <!-- تحلیل RSI -->
+
   <section class="panel">
+
     <div class="panel-heading">
+
       <div>
         <h2>تحلیل تکنیکال بیت‌کوین</h2>
         <p>تحلیل بر اساس شاخص RSI</p>
       </div>
+
       <span class="tag">آزمایشی</span>
+
     </div>
 
     <div class="analysis-grid">
+
       <div class="analysis-box">
         <span>شاخص RSI</span>
         <strong id="rsi-value">--</strong>
         <small id="rsi-status">در انتظار داده</small>
       </div>
+
       <div class="analysis-box">
         <span>وضعیت بازار</span>
         <strong id="market-status">--</strong>
         <small>بر اساس RSI</small>
       </div>
+
       <div class="analysis-box">
         <span>سیگنال تحلیلی</span>
         <strong id="signal">--</strong>
         <small>غیرقطعی و آموزشی</small>
       </div>
+
     </div>
 
     <div class="notice">
-      این تحلیل صرفاً بر اساس RSI است و سیگنال قطعی خرید یا فروش محسوب نمی‌شود.
-      برای تحلیل معتبرتر باید روند، حجم، حمایت و مقاومت نیز بررسی شوند.
+      این تحلیل صرفاً بر اساس RSI است و سیگنال قطعی خرید یا فروش نیست.
+      برای تحلیل دقیق‌تر باید روند، حجم، حمایت و مقاومت نیز بررسی شوند.
     </div>
+
   </section>
 
+  <!-- محاسبه نقاط ورود و خروج -->
+
   <section class="panel">
+
     <div class="panel-heading">
+
       <div>
         <h2>مدیریت نقاط ورود و خروج</h2>
         <p>محاسبه سناریوی فرضی بر اساس قیمت بازار</p>
       </div>
+
     </div>
 
     <div class="form-grid">
+
       <label>
         قیمت ورود (دلار)
         <input type="number" id="entry" placeholder="مثلاً 90000">
       </label>
+
       <label>
         حد ضرر (دلار)
         <input type="number" id="stop" placeholder="مثلاً 88000">
       </label>
+
       <label>
         حد سود (دلار)
         <input type="number" id="target" placeholder="مثلاً 95000">
       </label>
+
     </div>
-    <button class="primary-btn" onclick="calculateRisk()">محاسبه نسبت ریسک به بازده</button>
-    <div id="risk-result" class="result-box">اطلاعات را وارد کنید.</div>
+
+    <button class="primary-btn" onclick="calculateRisk()">
+      محاسبه نسبت ریسک به بازده
+    </button>
+
+    <div id="risk-result" class="result-box">
+      اطلاعات را وارد کنید.
+    </div>
+
   </section>
 
+  <!-- پاصفحه -->
+
   <footer>
+
     <h3>CryptoPoint</h3>
+
+    <p>طراحی و توسعه: Hadi.m67</p>
+
     <p>ابزار تحلیل و بررسی بازار ارزهای دیجیتال</p>
+
     <p>این سامانه معامله انجام نمی‌دهد و توصیه مالی نیست.</p>
+
     <small>© 2026 CryptoPoint</small>
+
   </footer>
 
 </main>
 
 <script>
+
 const API = "https://api.coingecko.com/api/v3";
+
 let chart = null;
 let btcHistory = [];
+
+// ابزارهای عمومی
 
 const money = value => new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2
@@ -187,77 +270,183 @@ function formatPrice(value) {
 }
 
 function changeColor(element, value) {
-  element.className = Number(value) >= 0 ? "positive" : "negative";
+  element.className = Number(value) >= 0
+    ? "positive"
+    : "negative";
 }
 
-document.getElementById("today").textContent =
-  new Date().toLocaleDateString("fa-IR");
+// تاریخ امروز
+
+setText("today", new Date().toLocaleDateString("fa-IR"));
+
+// تغییر رنگ نام Hadi.m67
+
+const ownerColors = [
+  "#22d3a6",
+  "#5798ff",
+  "#ff6577",
+  "#ffd166",
+  "#c084fc",
+  "#00e5ff",
+  "#ff8c42",
+  "#ffffff"
+];
+
+let ownerColorIndex = 0;
+
+function changeOwnerColor() {
+
+  const owner = document.getElementById("owner-name");
+
+  if (!owner) return;
+
+  owner.style.color = ownerColors[ownerColorIndex];
+
+  ownerColorIndex =
+    (ownerColorIndex + 1) % ownerColors.length;
+
+}
+
+changeOwnerColor();
+
+setInterval(changeOwnerColor, 7000);
+
+// دریافت اطلاعات بازار
 
 async function loadMarket() {
+
   setText("connection", "در حال دریافت داده...");
 
   try {
-    const response = await fetch(
-      API + "/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana,binancecoin&order=market_cap_desc&sparkline=false"
-    );
 
-    if (!response.ok) throw new Error("Market API error");
+    const [marketResponse, globalResponse] = await Promise.all([
 
-    const coins = await response.json();
+      fetch(
+        API + "/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana,binancecoin&order=market_cap_desc&sparkline=false"
+      ),
+
+      fetch(API + "/global")
+
+    ]);
+
+    if (!marketResponse.ok || !globalResponse.ok) {
+      throw new Error("Market API error");
+    }
+
+    const coins = await marketResponse.json();
+    const globalResult = await globalResponse.json();
 
     const btc = coins.find(c => c.id === "bitcoin");
     const eth = coins.find(c => c.id === "ethereum");
 
-    if (!btc || !eth) throw new Error("Missing coin data");
+    if (!btc || !eth || !globalResult.data) {
+      throw new Error("Invalid market data");
+    }
+
+    // قیمت بیت کوین
 
     setText("btc-price", formatPrice(btc.current_price));
+
+    setText(
+      "btc-change",
+      btc.price_change_percentage_24h.toFixed(2) + "%"
+    );
+
+    changeColor(
+      document.getElementById("btc-change"),
+      btc.price_change_percentage_24h
+    );
+
+    // قیمت اتریوم
+
     setText("eth-price", formatPrice(eth.current_price));
 
-    setText("btc-change", btc.price_change_percentage_24h.toFixed(2) + "%");
-    setText("eth-change", eth.price_change_percentage_24h.toFixed(2) + "%");
+    setText(
+      "eth-change",
+      eth.price_change_percentage_24h.toFixed(2) + "%"
+    );
 
-    changeColor(document.getElementById("btc-change"), btc.price_change_percentage_24h);
-    changeColor(document.getElementById("eth-change"), eth.price_change_percentage_24h);
+    changeColor(
+      document.getElementById("eth-change"),
+      eth.price_change_percentage_24h
+    );
 
-    setText("market-cap", "$" + money(btc.market_cap + eth.market_cap));
-    setText("market-volume", "$" + money(
-      coins.reduce((sum, c) => sum + c.total_volume, 0)
-    ));
+    // آمار کل بازار
 
-    document.getElementById("coin-list").innerHTML = coins.map(c => `
-      <tr>
-        <td>
-          <strong>${c.name}</strong>
-          <small>${c.symbol.toUpperCase()}</small>
-        </td>
-        <td>${formatPrice(c.current_price)}</td>
-        <td class="${c.price_change_percentage_24h >= 0 ? "positive" : "negative"}">
-          ${Number(c.price_change_percentage_24h).toFixed(2)}%
-        </td>
-        <td>${formatPrice(c.total_volume)}</td>
-      </tr>
-    `).join("");
+    const globalStats = globalResult.data;
+
+    setText(
+      "market-cap",
+      "$" + money(globalStats.total_market_cap.usd)
+    );
+
+    setText(
+      "market-volume",
+      "$" + money(globalStats.total_volume.usd)
+    );
+
+    // جدول ارزها
+
+    document.getElementById("coin-list").innerHTML =
+      coins.map(c => `
+
+        <tr>
+
+          <td>
+            <strong>${c.name}</strong>
+            <small>${c.symbol.toUpperCase()}</small>
+          </td>
+
+          <td>${formatPrice(c.current_price)}</td>
+
+          <td class="${
+            c.price_change_percentage_24h >= 0
+              ? "positive"
+              : "negative"
+          }">
+
+            ${Number(c.price_change_percentage_24h).toFixed(2)}%
+
+          </td>
+
+          <td>${formatPrice(c.total_volume)}</td>
+
+        </tr>
+
+      `).join("");
 
     setText("connection", "اتصال برقرار است");
+
     await loadChart();
 
   } catch (error) {
+
     setText("connection", "خطا در دریافت داده");
+
     console.error(error);
+
   }
+
 }
 
+// نمودار قیمت
+
 async function loadChart() {
+
   try {
+
     const days = document.getElementById("chart-days").value;
 
     const response = await fetch(
       `${API}/coins/bitcoin/market_chart?vs_currency=usd&days=${days}`
     );
 
-    if (!response.ok) throw new Error("Chart API error");
+    if (!response.ok) {
+      throw new Error("Chart API error");
+    }
 
     const data = await response.json();
+
     btcHistory = data.prices.map(item => ({
       time: item[0],
       price: item[1]
@@ -265,11 +454,16 @@ async function loadChart() {
 
     const ctx = document.getElementById("priceChart");
 
-    if (chart) chart.destroy();
+    if (chart) {
+      chart.destroy();
+    }
 
     chart = new Chart(ctx, {
+
       type: "line",
+
       data: {
+
         labels: btcHistory.map(p =>
           new Date(p.time).toLocaleString("fa-IR", {
             month: "short",
@@ -277,59 +471,111 @@ async function loadChart() {
             hour: days === "1" ? "2-digit" : undefined
           })
         ),
+
         datasets: [{
+
           label: "Bitcoin USD",
+
           data: btcHistory.map(p => p.price),
+
           borderColor: "#22d3a6",
+
           backgroundColor: "rgba(34,211,166,0.10)",
+
           fill: true,
+
           tension: 0.3,
+
           pointRadius: 0,
+
           borderWidth: 2
+
         }]
+
       },
+
       options: {
+
         responsive: true,
+
         maintainAspectRatio: false,
-        interaction: { intersect: false, mode: "index" },
-        plugins: {
-          legend: { display: false }
+
+        interaction: {
+          intersect: false,
+          mode: "index"
         },
+
+        plugins: {
+          legend: {
+            display: false
+          }
+        },
+
         scales: {
+
           x: {
-            ticks: { color: "#8995a8", maxTicksLimit: 7 },
-            grid: { color: "#202b3b" }
+            ticks: {
+              color: "#8995a8",
+              maxTicksLimit: 7
+            },
+            grid: {
+              color: "#202b3b"
+            }
           },
+
           y: {
             ticks: {
               color: "#8995a8",
               callback: value => "$" + money(value)
             },
-            grid: { color: "#202b3b" }
+            grid: {
+              color: "#202b3b"
+            }
           }
+
         }
+
       }
+
     });
 
     calculateRSI();
 
   } catch (error) {
+
     console.error(error);
+
     setText("connection", "خطا در دریافت نمودار");
+
   }
+
 }
 
+// محاسبه RSI
+
 function calculateRSI() {
+
   if (btcHistory.length < 15) return;
 
   const prices = btcHistory.map(p => p.price);
+
   let gains = 0;
   let losses = 0;
 
-  for (let i = prices.length - 14; i < prices.length; i++) {
+  for (
+    let i = prices.length - 14;
+    i < prices.length;
+    i++
+  ) {
+
     const difference = prices[i] - prices[i - 1];
-    if (difference > 0) gains += difference;
-    else losses -= difference;
+
+    if (difference > 0) {
+      gains += difference;
+    } else {
+      losses -= difference;
+    }
+
   }
 
   const averageGain = gains / 14;
@@ -345,29 +591,55 @@ function calculateRSI() {
   let signal = "انتظار";
 
   if (rsi < 30) {
+
     status = "اشباع فروش";
     signal = "بررسی احتمال برگشت";
+
   } else if (rsi > 70) {
+
     status = "اشباع خرید";
     signal = "بررسی احتمال اصلاح";
+
   }
 
   setText("rsi-status", status);
   setText("market-status", status);
   setText("signal", signal);
+
 }
 
+// محاسبه ریسک و بازده
+
 function calculateRisk() {
-  const entry = Number(document.getElementById("entry").value);
-  const stop = Number(document.getElementById("stop").value);
-  const target = Number(document.getElementById("target").value);
+
+  const entry = Number(
+    document.getElementById("entry").value
+  );
+
+  const stop = Number(
+    document.getElementById("stop").value
+  );
+
+  const target = Number(
+    document.getElementById("target").value
+  );
+
   const result = document.getElementById("risk-result");
 
-  if (!entry || !stop || !target || entry <= 0 ||
-      stop >= entry || target <= entry) {
+  if (
+    !entry ||
+    !stop ||
+    !target ||
+    entry <= 0 ||
+    stop >= entry ||
+    target <= entry
+  ) {
+
     result.textContent =
-      "برای سناریوی خرید، ورود باید بیشتر از صفر، حد ضرر پایین‌تر از ورود و حد سود بالاتر از ورود باشد.";
+      "قیمت ورود باید مثبت، حد ضرر پایین‌تر از ورود و حد سود بالاتر از ورود باشد.";
+
     return;
+
   }
 
   const risk = entry - stop;
@@ -375,13 +647,27 @@ function calculateRisk() {
   const ratio = reward / risk;
 
   result.innerHTML = `
-    <strong>نسبت ریسک به بازده: 1 : ${ratio.toFixed(2)}</strong>
-    <p>ریسک هر واحد: ${formatPrice(risk)}</p>
-    <p>بازده احتمالی هر واحد: ${formatPrice(reward)}</p>
+
+    <strong>
+      نسبت ریسک به بازده: 1 : ${ratio.toFixed(2)}
+    </strong>
+
+    <p>
+      ریسک هر واحد: ${formatPrice(risk)}
+    </p>
+
+    <p>
+      بازده احتمالی هر واحد: ${formatPrice(reward)}
+    </p>
+
   `;
+
 }
 
+// شروع داشبورد
+
 loadMarket();
+
 </script>
 
 </body>
